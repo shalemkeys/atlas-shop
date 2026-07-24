@@ -1,0 +1,227 @@
+.page { min-height: 100vh; background: var(--bg2); }
+
+.header {
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  padding: 1rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo { font-size: 1.1rem; font-weight: 700; color: var(--text); text-decoration: none; }
+.logo span { color: var(--accent); }
+
+.steps { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; }
+.stepDone { color: var(--text3); }
+.stepActive { color: var(--accent); font-weight: 600; }
+.stepPending { color: var(--text3); }
+.stepArrow { color: var(--text3); }
+
+.layout {
+  max-width: 1000px;
+  margin: 2rem auto;
+  padding: 0 2rem 4rem;
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.section {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.sectionTitle {
+  font-size: 1rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+}
+
+.stepNum {
+  width: 24px;
+  height: 24px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 50%;
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.changeBtn {
+  background: none;
+  border: none;
+  color: var(--accent);
+  font-size: 0.85rem;
+  cursor: pointer;
+  padding: 0;
+}
+.changeBtn:hover { text-decoration: underline; }
+
+/* Confirmed address — clean display, no form */
+.confirmedAddr {
+  background: var(--bg2);
+  border-radius: var(--radius);
+  padding: 1rem 1.2rem;
+}
+.confirmedName { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.3rem; }
+.confirmedLine { font-size: 0.88rem; color: var(--text2); line-height: 1.6; }
+
+/* Address picker */
+.addrPicker { display: flex; flex-direction: column; gap: 0.7rem; }
+
+.addrOption {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+.addrOption.selected { border-color: var(--accent); background: rgba(0,113,227,0.03); }
+.addrOption input { margin-top: 3px; accent-color: var(--accent); flex-shrink: 0; }
+
+.addrInfo { flex: 1; }
+.addrName { font-size: 0.9rem; font-weight: 600; margin-bottom: 0.2rem; display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+.addrLabel { font-size: 0.72rem; background: var(--bg2); color: var(--text3); padding: 0.1rem 0.4rem; border-radius: 4px; font-weight: 400; }
+.defaultBadge { font-size: 0.72rem; background: rgba(0,113,227,0.1); color: var(--accent); padding: 0.1rem 0.4rem; border-radius: 4px; font-weight: 500; }
+.addrText { font-size: 0.85rem; color: var(--text2); line-height: 1.5; }
+
+.addAddrBtn {
+  background: none;
+  border: 1px dashed var(--border);
+  color: var(--accent);
+  padding: 0.7rem 1rem;
+  border-radius: var(--radius);
+  font-size: 0.88rem;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s;
+}
+.addAddrBtn:hover { border-color: var(--accent); }
+
+/* New address form */
+.newAddrForm { margin-top: 0.5rem; }
+.formRow { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.formGroup { display: flex; flex-direction: column; margin-bottom: 0.8rem; }
+.formGroup label { font-size: 0.82rem; color: var(--text2); margin-bottom: 0.3rem; }
+.req { color: var(--red); }
+.opt { color: var(--text3); font-size: 0.78rem; }
+
+.input {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.6rem 0.8rem;
+  font-size: 0.9rem;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.15s;
+  font-family: inherit;
+}
+.input:focus { border-color: var(--accent); }
+
+.formActions { display: flex; gap: 0.8rem; margin-top: 0.5rem; }
+
+.useAddrBtn {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 0.65rem 1.4rem;
+  border-radius: 980px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.useAddrBtn:hover { background: var(--accent-hover); }
+
+.cancelAddrBtn {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text2);
+  padding: 0.65rem 1.2rem;
+  border-radius: 980px;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+/* Items */
+.item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.item:last-child { border-bottom: none; }
+.itemImg { width: 64px; height: 64px; border-radius: 8px; overflow: hidden; background: var(--bg2); flex-shrink: 0; }
+.itemImg img { width: 100%; height: 100%; object-fit: cover; }
+.itemInfo { flex: 1; }
+.itemName { font-size: 0.9rem; font-weight: 500; margin-bottom: 0.2rem; }
+.itemQty { font-size: 0.82rem; color: var(--text3); }
+.itemPrice { font-size: 0.9rem; font-weight: 600; }
+
+/* Summary */
+.summary {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  position: sticky;
+  top: 80px;
+}
+.summaryTitle { font-size: 1rem; font-weight: 600; margin-bottom: 1.2rem; }
+.summaryRow { display: flex; justify-content: space-between; font-size: 0.9rem; color: var(--text2); margin-bottom: 0.7rem; }
+.free { color: var(--green); font-weight: 500; }
+.deliveryNote { font-size: 0.78rem; color: var(--text3); margin-bottom: 0.7rem; }
+.divider { height: 1px; background: var(--border); margin: 0.8rem 0; }
+.summaryTotal { font-size: 1.05rem; font-weight: 700; color: var(--text); }
+
+.error {
+  background: #fee2e2;
+  color: var(--red);
+  border-radius: 8px;
+  padding: 0.7rem 0.9rem;
+  font-size: 0.85rem;
+  margin: 0.8rem 0;
+}
+
+.placeOrderBtn {
+  width: 100%;
+  margin-top: 1rem;
+  padding: 0.9rem;
+  background: #f0c14b;
+  color: #111;
+  border: 1px solid #a88734;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.placeOrderBtn:hover:not(:disabled) { background: #e8b84b; }
+.placeOrderBtn:disabled { background: var(--border); color: var(--text3); border-color: var(--border); cursor: not-allowed; }
+
+.terms { font-size: 0.75rem; color: var(--text3); text-align: center; margin-top: 0.8rem; line-height: 1.5; }
+.terms a { color: var(--accent); }
