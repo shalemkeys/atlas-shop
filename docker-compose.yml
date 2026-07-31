@@ -1,0 +1,179 @@
+version: "3.9"
+
+services:
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: atlas
+      POSTGRES_PASSWORD: atlas_secret
+      POSTGRES_DB: atlasshop
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U atlas -d atlasshop"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  user-service:
+    build: ./services/user-service
+    ports:
+      - "8001:8001"
+    environment:
+      DATABASE_URL: postgresql://atlas:atlas_secret@postgres:5432/atlasshop
+      JWT_SECRET: atlas-shop-secret
+      FRONTEND_URL: http://localhost:5173
+      ATLAS_IDP_URL: http://host.docker.internal:9001
+      ATLAS_IDP_TOKEN: ""
+      ATLAS_IDP_TELEMETRY: "true"
+    env_file:
+      - .env
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8001/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  product-service:
+    build: ./services/product-service
+    ports:
+      - "8002:8002"
+    environment:
+      DATABASE_URL: postgresql://atlas:atlas_secret@postgres:5432/atlasshop
+      JWT_SECRET: atlas-shop-secret
+      ATLAS_IDP_URL: http://host.docker.internal:9001
+      ATLAS_IDP_TELEMETRY: "true"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8002/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  order-service:
+    build: ./services/order-service
+    ports:
+      - "8003:8003"
+    environment:
+      DATABASE_URL: postgresql://atlas:atlas_secret@postgres:5432/atlasshop
+      REDIS_URL: redis://redis:6379
+      JWT_SECRET: atlas-shop-secret
+      PRODUCT_SERVICE_URL: http://product-service:8002
+      PAYMENT_SERVICE_URL: http://payment-service:8004
+      NOTIFICATION_SERVICE_URL: http://notification-service:8005
+      ATLAS_IDP_URL: http://host.docker.internal:9001
+      ATLAS_IDP_TELEMETRY: "true"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      product-service:
+        condition: service_healthy
+      payment-service:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8003/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  payment-service:
+    build: ./services/payment-service
+    ports:
+      - "8004:8004"
+    environment:
+      DATABASE_URL: postgresql://atlas:atlas_secret@postgres:5432/atlasshop
+      PAYMENT_SERVICE_FAIL_RATE: "0.0"
+      SERVICE_VERSION: "v1.0.0"
+      ATLAS_IDP_URL: http://host.docker.internal:9001
+      ATLAS_IDP_TELEMETRY: "true"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8004/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  notification-service:
+    build: ./services/notification-service
+    ports:
+      - "8005:8005"
+    env_file:
+      - .env
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8005/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  recommendation-service:
+    build: ./services/recommendation-service
+    ports:
+      - "8006:8006"
+    environment:
+      DATABASE_URL: postgresql://atlas:atlas_secret@postgres:5432/atlasshop
+      REDIS_URL: redis://redis:6379
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8006/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api-gateway:
+    build: ./services/api-gateway
+    ports:
+      - "8000:8000"
+    environment:
+      USER_SERVICE_URL:           http://user-service:8001
+      PRODUCT_SERVICE_URL:        http://product-service:8002
+      ORDER_SERVICE_URL:          http://order-service:8003
+      PAYMENT_SERVICE_URL:        http://payment-service:8004
+      NOTIFICATION_SERVICE_URL:   http://notification-service:8005
+      RECOMMENDATION_SERVICE_URL: http://recommendation-service:8006
+      REDIS_URL:                  redis://redis:6379
+      RATE_LIMIT_PER_MINUTE:      "60"
+      CB_THRESHOLD:               "5"
+    depends_on:
+      - user-service
+      - product-service
+      - order-service
+      - payment-service
+      - notification-service
+      - recommendation-service
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
+  redis_data:

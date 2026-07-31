@@ -1,0 +1,170 @@
+name: CI/CD — Atlas Shop
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+env:
+  AWS_REGION: eu-west-2
+  ECR_BASE: ${{ secrets.AWS_ACCOUNT_ID }}.dkr.ecr.eu-west-2.amazonaws.com
+
+jobs:
+
+  # ── Job 1: Run tests ────────────────────────────────────────────
+  test:
+    name: Run tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install test dependencies
+        run: pip install pytest httpx sqlalchemy bcrypt python-jose[cryptography] fakeredis fastapi uvicorn pydantic psycopg2-binary redis python-dotenv
+
+      - name: Run unit tests
+        run: python -m pytest tests/unit/ -v --tb=short
+
+      - name: Run integration tests
+        run: python -m pytest tests/integration/ -v --tb=short
+
+
+  # ── Job 2: Build and push Docker images ─────────────────────────
+  build:
+    name: Build & push images
+    runs-on: ubuntu-latest
+    needs: test
+    if: github.ref == 'refs/heads/main'
+
+    outputs:
+      image_tag: ${{ steps.tag.outputs.tag }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set image tag
+        id: tag
+        run: echo "tag=${{ github.sha }}" >> $GITHUB_OUTPUT
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id:     ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region:            ${{ env.AWS_REGION }}
+
+      - name: Login to ECR
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Build and push all service images
+        run: |
+          SERVICES=(api-gateway user-service product-service order-service payment-service notification-service recommendation-service)
+          TAG=${{ steps.tag.outputs.tag }}
+
+          for SERVICE in "${SERVICES[@]}"; do
+            echo "Building $SERVICE..."
+            docker build -t $ECR_BASE/atlas-shop/$SERVICE:$TAG \
+                         -t $ECR_BASE/atlas-shop/$SERVICE:latest \
+                         ./services/$SERVICE
+            docker push $ECR_BASE/atlas-shop/$SERVICE:$TAG
+            docker push $ECR_BASE/atlas-shop/$SERVICE:latest
+            echo "✓ $SERVICE pushed"
+          done
+
+
+  # ── Job 3: Deploy via Atlas IDP ──────────────────────────────────
+  deploy:
+    name: Deploy via Atlas IDP
+    runs-on: ubuntu-latest
+    needs: build
+    if: github.ref == 'refs/heads/main'
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id:     ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region:            ${{ env.AWS_REGION }}
+
+      - name: Login to Atlas IDP
+        id: idp_login
+        run: |
+          TOKEN=$(curl -s -X POST ${{ secrets.ATLAS_IDP_URL }}/auth/login \
+            -H "Content-Type: application/json" \
+            -d '{"username":"${{ secrets.ATLAS_IDP_USER }}","password":"${{ secrets.ATLAS_IDP_PASS }}"}' \
+            | jq -r '.token')
+          echo "token=$TOKEN" >> $GITHUB_OUTPUT
+
+      - name: Trigger deployments in Atlas IDP
+        run: |
+          SERVICES=(api-gateway user-service product-service order-service payment-service notification-service recommendation-service)
+          TAG=${{ needs.build.outputs.image_tag }}
+          TOKEN=${{ steps.idp_login.outputs.token }}
+
+          for SERVICE in "${SERVICES[@]}"; do
+            echo "Deploying $SERVICE via Atlas IDP..."
+            RESPONSE=$(curl -s -X POST ${{ secrets.ATLAS_IDP_URL }}/deployments \
+              -H "Content-Type: application/json" \
+              -H "Authorization: Bearer $TOKEN" \
+              -d "{\"service_name\":\"$SERVICE\",\"version\":\"$TAG\",\"commit_sha\":\"${{ github.sha }}\"}")
+            echo "$SERVICE: $RESPONSE"
+          done
+
+      - name: Update ECS services with new image
+        run: |
+          SERVICES=(api-gateway user-service product-service order-service payment-service notification-service recommendation-service)
+          TAG=${{ needs.build.outputs.image_tag }}
+
+          for SERVICE in "${SERVICES[@]}"; do
+            FAMILY="atlas-shop-${SERVICE}"
+            # Get current task definition
+            TASK_DEF=$(aws ecs describe-task-definition --task-definition $FAMILY --query taskDefinition)
+
+            # Update image tag
+            NEW_TASK_DEF=$(echo $TASK_DEF | jq \
+              --arg IMAGE "$ECR_BASE/atlas-shop/$SERVICE:$TAG" \
+              '.containerDefinitions[0].image = $IMAGE | del(.taskDefinitionArn,.revision,.status,.requiresAttributes,.compatibilities,.registeredAt,.registeredBy)')
+
+            # Register new task definition
+            NEW_ARN=$(aws ecs register-task-definition \
+              --cli-input-json "$NEW_TASK_DEF" \
+              --query 'taskDefinition.taskDefinitionArn' \
+              --output text)
+
+            # Update service
+            aws ecs update-service \
+              --cluster atlas-shop \
+              --service $SERVICE \
+              --task-definition $NEW_ARN \
+              --force-new-deployment \
+              --query 'service.serviceName' \
+              --output text
+
+            echo "✓ $SERVICE updated to $TAG"
+          done
+
+      - name: Wait for services to stabilise
+        run: |
+          SERVICES=(api-gateway user-service product-service order-service payment-service notification-service recommendation-service)
+          for SERVICE in "${SERVICES[@]}"; do
+            echo "Waiting for $SERVICE..."
+            aws ecs wait services-stable \
+              --cluster atlas-shop \
+              --services $SERVICE
+            echo "✓ $SERVICE stable"
+          done
+
+      - name: Deployment complete
+        run: |
+          echo "✅ All services deployed successfully"
+          echo "Commit: ${{ github.sha }}"
+          echo "Tag: ${{ needs.build.outputs.image_tag }}"

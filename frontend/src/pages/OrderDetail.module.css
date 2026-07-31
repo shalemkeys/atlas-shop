@@ -1,0 +1,115 @@
+.page { max-width: 900px; margin: 0 auto; padding: 2rem 2rem 5rem; }
+.loading { padding: 4rem; text-align: center; color: var(--text3); }
+
+.breadcrumb { font-size: 0.85rem; color: var(--text3); margin-bottom: 1.5rem; }
+.breadcrumb a { color: var(--accent); }
+
+.header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2rem; }
+.title { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.3rem; }
+.date { font-size: 0.85rem; color: var(--text3); }
+
+.status { font-size: 0.8rem; font-weight: 600; padding: 0.3rem 0.8rem; border-radius: 980px; }
+.confirmed { background: #dbeafe; color: #1e40af; }
+.processing { background: #fef9c3; color: #854d0e; }
+.shipped { background: #ede9fe; color: #5b21b6; }
+.delivered { background: #dcfce7; color: #166534; }
+.cancelled { background: #fee2e2; color: #991b1b; }
+.refunded { background: #f3f4f6; color: #374151; }
+
+/* Timeline */
+.timeline {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 2rem;
+  background: var(--bg2);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem 2rem;
+}
+
+.timelineStep {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  flex: 1;
+}
+
+.timelineDot {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--border);
+  color: var(--text3);
+  font-size: 0.8rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+  transition: all 0.2s;
+}
+
+.done .timelineDot { background: var(--accent); color: #fff; }
+.current .timelineDot { background: var(--accent); color: #fff; box-shadow: 0 0 0 4px rgba(0,113,227,0.2); }
+
+.timelineLine {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  width: 100%;
+  height: 2px;
+  background: var(--border);
+}
+.doneLine { background: var(--accent); }
+
+.timelineLabel {
+  font-size: 0.78rem;
+  color: var(--text3);
+  margin-top: 0.5rem;
+  text-align: center;
+}
+.done .timelineLabel, .current .timelineLabel { color: var(--text); font-weight: 500; }
+
+.tracking {
+  background: var(--bg2);
+  border-radius: var(--radius);
+  padding: 0.8rem 1rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.88rem;
+  display: flex;
+  gap: 0.5rem;
+}
+.trackingLabel { color: var(--text2); }
+.trackingNumber { font-family: monospace; font-weight: 600; color: var(--accent); }
+
+.layout { display: grid; grid-template-columns: 1fr 300px; gap: 1.5rem; align-items: start; }
+
+.card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.2rem;
+  margin-bottom: 1rem;
+}
+.cardTitle { font-size: 0.9rem; font-weight: 600; margin-bottom: 1rem; }
+
+.item { display: flex; align-items: center; gap: 1rem; padding: 0.7rem 0; border-bottom: 1px solid var(--border); }
+.item:last-child { border-bottom: none; }
+.itemImg { width: 56px; height: 56px; border-radius: 8px; overflow: hidden; background: var(--bg3); flex-shrink: 0; }
+.itemImg img { width: 100%; height: 100%; object-fit: cover; }
+.itemInfo { flex: 1; }
+.itemName { font-size: 0.88rem; font-weight: 500; margin-bottom: 0.2rem; }
+.itemQty { font-size: 0.8rem; color: var(--text3); }
+.itemPrice { font-size: 0.88rem; font-weight: 600; }
+
+.addrName { font-size: 0.9rem; font-weight: 600; margin-bottom: 0.3rem; }
+.addrLine { font-size: 0.85rem; color: var(--text2); line-height: 1.6; }
+
+.summaryRow { display: flex; justify-content: space-between; font-size: 0.88rem; color: var(--text2); margin-bottom: 0.5rem; }
+.summaryTotal { font-size: 0.95rem; font-weight: 700; color: var(--text); padding-top: 0.5rem; border-top: 1px solid var(--border); margin-top: 0.3rem; }
+
+@media (max-width: 640px) {
+  .layout { grid-template-columns: 1fr; }
+  .timeline { padding: 1rem; }
+  .timelineLabel { font-size: 0.7rem; }
+}

@@ -1,0 +1,122 @@
+.page { max-width: 1200px; margin: 0 auto; padding: 2rem 2rem 5rem; }
+
+.header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem; }
+.title { font-size: 1.8rem; font-weight: 700; letter-spacing: -0.03em; }
+
+.tabs { display: flex; gap: 0.3rem; background: var(--bg2); border-radius: 8px; padding: 0.3rem; }
+.tab { background: none; border: none; padding: 0.4rem 1rem; border-radius: 6px; font-size: 0.88rem; color: var(--text2); cursor: pointer; transition: all 0.15s; }
+.tab.active { background: var(--bg); color: var(--text); font-weight: 500; box-shadow: var(--shadow); }
+
+.sectionHeader { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+.sectionCount { font-size: 0.88rem; color: var(--text3); }
+
+.addBtn {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 0.5rem 1.2rem;
+  border-radius: 980px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.addBtn:hover { background: var(--accent-hover); }
+
+.table { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+
+.tableHeader {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr 1fr 1fr;
+  padding: 0.7rem 1rem;
+  background: var(--bg3);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text3);
+  gap: 1rem;
+}
+
+.tableRow {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr 1fr 1fr;
+  padding: 0.8rem 1rem;
+  border-top: 1px solid var(--border);
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.88rem;
+}
+.tableRow:hover { background: var(--bg); }
+
+.productCell { display: flex; align-items: center; gap: 0.8rem; }
+.productThumb { width: 40px; height: 40px; border-radius: 6px; object-fit: cover; background: var(--bg3); flex-shrink: 0; }
+.productName { font-weight: 500; font-size: 0.88rem; }
+.featuredBadge { font-size: 0.68rem; background: rgba(0,113,227,0.1); color: var(--accent); padding: 0.1rem 0.4rem; border-radius: 4px; }
+
+.cell { color: var(--text2); }
+.lowStock { color: var(--red); font-weight: 600; }
+.orderId { font-family: monospace; font-size: 0.85rem; font-weight: 600; }
+
+.cellActions { display: flex; gap: 0.4rem; }
+
+.editBtn {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--accent);
+  padding: 0.25rem 0.6rem;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+.deleteBtn {
+  background: none;
+  border: 1px solid #fca5a5;
+  color: var(--red);
+  padding: 0.25rem 0.6rem;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.statusSelect {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.3rem 0.5rem;
+  font-size: 0.82rem;
+  color: var(--text);
+  cursor: pointer;
+}
+
+/* Form */
+.form {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+.formTitle { font-size: 1rem; font-weight: 600; margin-bottom: 1.2rem; }
+.formGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 0.8rem; }
+.formGroup { display: flex; flex-direction: column; margin-bottom: 0.8rem; }
+.formGroup label { font-size: 0.82rem; color: var(--text2); margin-bottom: 0.3rem; }
+.input, .textarea {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.6rem 0.8rem;
+  font-size: 0.88rem;
+  color: var(--text);
+  outline: none;
+  font-family: inherit;
+  transition: border-color 0.15s;
+}
+.input:focus, .textarea:focus { border-color: var(--accent); }
+.textarea { resize: vertical; }
+.checkboxLabel { display: flex; align-items: center; gap: 0.5rem; font-size: 0.88rem; color: var(--text2); margin-bottom: 1rem; cursor: pointer; }
+.error { color: var(--red); font-size: 0.85rem; margin-bottom: 0.8rem; }
+.formActions { display: flex; gap: 0.8rem; }
+.saveBtn { background: var(--accent); color: #fff; border: none; padding: 0.6rem 1.4rem; border-radius: 980px; font-size: 0.88rem; font-weight: 500; cursor: pointer; }
+.saveBtn:disabled { background: var(--border); color: var(--text3); cursor: not-allowed; }
+.cancelBtn { background: none; border: 1px solid var(--border); color: var(--text2); padding: 0.6rem 1.2rem; border-radius: 980px; font-size: 0.88rem; cursor: pointer; }

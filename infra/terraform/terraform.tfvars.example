@@ -1,0 +1,8 @@
+# Copy this to terraform.tfvars and fill in your values
+# NEVER commit terraform.tfvars to git
+
+aws_region     = "eu-west-2"
+environment    = "production"
+db_password    = "CHANGE_ME_strong_password_here"
+jwt_secret     = "CHANGE_ME_long_random_secret_here"
+resend_api_key = "re_your_resend_key_here"

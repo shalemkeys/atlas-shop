@@ -1,0 +1,306 @@
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+
+.inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.brand {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text);
+  text-decoration: none;
+  letter-spacing: -0.3px;
+  flex-shrink: 0;
+}
+.brand span { color: var(--accent); }
+
+.searchWrap {
+  flex: 1;
+  max-width: 480px;
+  position: relative;
+}
+
+.searchForm {
+  display: flex;
+  align-items: center;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 980px;
+  overflow: hidden;
+  transition: border-color 0.15s;
+}
+.searchForm:focus-within { border-color: var(--accent); }
+
+.searchInput {
+  flex: 1;
+  background: none;
+  border: none;
+  padding: 0.5rem 1rem;
+  font-size: 0.88rem;
+  color: var(--text);
+  outline: none;
+}
+
+.searchBtn {
+  background: none;
+  border: none;
+  padding: 0.5rem 0.8rem;
+  color: var(--text3);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+.searchBtn:hover { color: var(--text); }
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+.iconBtn {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: var(--text2);
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s;
+}
+.iconBtn:hover { background: var(--bg2); color: var(--text); }
+
+.badge {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.6rem;
+  font-weight: 700;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.signInBtn {
+  background: var(--accent);
+  color: #fff;
+  padding: 0.45rem 1rem;
+  border-radius: 980px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.15s;
+}
+.signInBtn:hover { background: var(--accent-hover); text-decoration: none; }
+
+.userMenu { position: relative; }
+
+.avatarBtn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.avatarImg { width: 100%; height: 100%; object-fit: cover; }
+
+.avatarCircle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  min-width: 220px;
+  overflow: hidden;
+  z-index: 200;
+}
+
+.dropdownHeader {
+  padding: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+.dropdownName { font-size: 0.9rem; font-weight: 600; margin-bottom: 0.2rem; }
+.dropdownEmail { font-size: 0.8rem; color: var(--text3); }
+
+.dropdownItem {
+  display: block;
+  padding: 0.65rem 1rem;
+  font-size: 0.88rem;
+  color: var(--text2);
+  text-decoration: none;
+  transition: background 0.1s;
+}
+.dropdownItem:hover { background: var(--bg2); color: var(--text); text-decoration: none; }
+
+.dropdownDivider { height: 1px; background: var(--border); margin: 0.3rem 0; }
+
+.dropdownSignOut {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 0.65rem 1rem;
+  font-size: 0.88rem;
+  color: var(--red);
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: background 0.1s;
+}
+.dropdownSignOut:hover { background: #fee2e2; }
+
+/* ── Search suggestions ─────────────────────────────────────── */
+.suggestions {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  z-index: 300;
+  overflow: hidden;
+}
+
+.suggestion {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.65rem 1rem;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  transition: background 0.1s;
+  color: var(--text);
+}
+.suggestion:hover { background: var(--bg2); }
+
+.suggestionImg {
+  width: 38px;
+  height: 38px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--bg2);
+  flex-shrink: 0;
+}
+.suggestionImg img { width: 100%; height: 100%; object-fit: cover; }
+
+.suggestionInfo { display: flex; flex-direction: column; gap: 0.1rem; text-align: left; }
+.suggestionName { font-size: 0.88rem; font-weight: 500; }
+.suggestionMeta { font-size: 0.75rem; color: var(--text3); }
+
+.suggestionAll {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 0.65rem 1rem;
+  font-size: 0.85rem;
+  color: var(--accent);
+  background: var(--bg2);
+  border: none;
+  cursor: pointer;
+}
+.suggestionAll:hover { background: var(--border); }
+
+/* ── Hamburger (mobile) ─────────────────────────────────────── */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+.hamburger span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--text);
+  border-radius: 2px;
+  transition: all 0.2s;
+}
+
+.mobileMenu {
+  display: none;
+  flex-direction: column;
+  padding: 1rem 1.5rem 1.5rem;
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.mobileSearch {
+  margin-bottom: 1rem;
+}
+
+.mobileLink {
+  display: block;
+  padding: 0.7rem 0;
+  font-size: 1rem;
+  color: var(--text);
+  text-decoration: none;
+  border-bottom: 1px solid var(--border);
+}
+.mobileLink:last-of-type { border-bottom: none; }
+
+.mobileSignOut {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 0.7rem 0;
+  font-size: 1rem;
+  color: var(--red);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+@media (max-width: 640px) {
+  .searchForm { display: none; }
+  .hamburger { display: flex; }
+  .mobileMenu { display: flex; }
+  .iconBtn:not([title="Cart"]) { display: none; }
+}
